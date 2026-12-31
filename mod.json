@@ -1,0 +1,19 @@
+{
+    "geode": "6.2.1",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "basemhosam.theme-decorator",
+    "name": "Theme Decorator",
+    "version": "v1.1.0",
+    "description": "Procedural themed Geometry Dash editor scenery with blocks, spikes, slopes and layered backgrounds.",
+    "dependencies": {
+        "geode.node-ids": ">=v1.23.3"
+    },
+    "developers": [
+        "basemhosam202-svg"
+    ]
+}
