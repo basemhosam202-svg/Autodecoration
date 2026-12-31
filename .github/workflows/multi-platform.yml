@@ -1,0 +1,39 @@
+
+name: Multi-Platform Geode Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Android
+            os: ubuntu-latest
+          - platform: Windows
+            os: windows-latest
+          - platform: macOS
+            os: macos-latest
+          - platform: iOS
+            os: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod@main
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Geode-${{ matrix.platform }}
+          path: build/**/*.geode
+          if-no-files-found: warn
